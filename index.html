@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#2563eb">
+<title>ماجراجویی در شهر دانش</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dff5ff,#f8f3ff);color:#183153}
+main{max-width:620px;margin:auto;padding:16px;min-height:100vh}
+.card{background:#fff;border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 8px 24px #31547a18}
+h1{font-size:25px;margin:8px 0}h2{font-size:20px;margin:8px 0}.muted{color:#60738c;font-size:13px}
+.hero{background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;text-align:center;padding:24px 18px;border-radius:24px}
+.avatar{font-size:62px;margin:8px}.btn{border:0;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:bold;background:#2563eb;color:#fff;width:100%;margin-top:10px}
+.btn.alt{background:#e8f0ff;color:#214b9b}.btn:disabled{opacity:.55}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{background:#f2f7ff;color:#183153;border:2px solid #dce8fa;border-radius:14px;padding:14px;font-size:15px;min-height:58px}
+.choice.selected{border-color:#2563eb;background:#e6efff}.choice.good{border-color:#16a34a;background:#e9f9ef}.choice.bad{border-color:#dc2626;background:#fff0f0}
+.stats{display:flex;justify-content:space-between;font-weight:bold}.bar{height:9px;background:#e6edf7;border-radius:9px;overflow:hidden;margin:12px 0}.fill{height:100%;background:#16a34a;width:0}
+.hidden{display:none}.map{display:grid;grid-template-columns:1fr 1fr;gap:10px}.level{border-radius:16px;padding:14px;background:#f0f7ff;text-align:center;font-weight:bold}
+.level span{font-size:30px;display:block;margin-bottom:5px}.feedback{padding:12px;border-radius:14px;background:#f1f5f9;margin-top:12px;line-height:1.8}
+footer{text-align:center;color:#718096;font-size:11px;padding:18px}
+</style></head>
+<body><main>
+<section id="home">
+ <div class="hero"><div style="font-size:42px">🏫🌈⭐</div><h1>ماجراجویی در شهر دانش</h1><p>بازی آموزشی ویژه دانش‌آموزان پایه سوم</p></div>
+ <div class="card"><h2>قهرمانت را انتخاب کن</h2><div class="choices">
+ <button class="choice selected" onclick="pick('آرین','👦',this)">👦 آرین</button>
+ <button class="choice" onclick="pick('رها','👧',this)">👧 رها</button></div><div class="avatar" id="avatar">👦</div><p id="welcome" class="muted">سلام آرین! آماده‌ای شهر دانش را کشف کنی؟</p>
+ <button class="btn" onclick="start()">شروع ماجراجویی 🚀</button></div>
+ <div class="card"><h2>نقشه شهر دانش</h2><div class="map"><div class="level">🔢<br>سرزمین ریاضی</div><div class="level">🌱<br>جنگل علوم</div><div class="level">📚<br>شهر فارسی</div><div class="level">🤝<br>دهکده همکاری</div></div></div>
+</section>
+<section id="game" class="hidden">
+ <div class="card"><div class="stats"><span id="area">🔢 ریاضی</span><span>⭐ <b id="score">۰</b></span></div>
+ <div class="bar"><div class="fill" id="progress"></div></div><p class="muted" id="counter"></p><h2 id="question"></h2>
+ <div class="choices" id="options"></div><div id="feedback" class="feedback hidden"></div>
+ <button class="btn hidden" id="next" onclick="next()">مرحله بعدی ←</button></div>
+</section>
+<section id="end" class="hidden"><div class="hero"><div style="font-size:60px">🏆🎉</div><h1>آفرین قهرمان!</h1><p>ماجراجویی شهر دانش را به پایان رساندی.</p></div><div class="card" style="text-align:center"><h2>امتیاز تو</h2><div style="font-size:42px;color:#16a34a;font-weight:bold" id="finalScore"></div><p id="finalText"></p><button class="btn" onclick="location.reload()">بازی دوباره 🔄</button></div></section>
+<footer>نسخه آزمایشی ۱.۰ • مناسب پایه سوم ابتدایی</footer>
+</main>
+<script>
+const qs=[
+['🔢 ریاضی','اگر ۲۴ مداد را بین ۴ دانش‌آموز مساوی تقسیم کنیم، به هر نفر چند مداد می‌رسد؟',['۴ مداد','۶ مداد','۸ مداد','۱۲ مداد'],1,'۲۴ تقسیم بر ۴ برابر با ۶ است.'],
+['🌱 علوم','کدام بخش گیاه آب را از خاک جذب می‌کند؟',['برگ','گل','ریشه','میوه'],2,'ریشه آب و مواد معدنی را از خاک جذب می‌کند.'],
+['📚 فارسی','هم‌معنی واژه «کوشا» کدام است؟',['تنبل','تلاشگر','غمگین','آرام'],1,'کوشا یعنی کسی که تلاش می‌کند.'],
+['🏫 مطالعات اجتماعی','وقتی چراغ عابر پیاده قرمز است چه باید کرد؟',['عبور کنیم','بدون توجه بدویم','منتظر چراغ سبز بمانیم','از بین خودروها رد شویم'],2,'برای عبور ایمن منتظر چراغ سبز عابر پیاده می‌مانیم.'],
+['🤝 مهارت زندگی','اگر دوستت در تکلیف گروهی مشکل داشته باشد چه می‌کنی؟',['کمکش می‌کنم','سرزنشش می‌کنم','کار را رها می‌کنم','اجازه نمی‌دهم شرکت کند'],0,'همکاری و کمک به دوستان باعث موفقیت گروه می‌شود.'],
+['📐 ریاضی','یک مثلث چند ضلع دارد؟',['۲ ضلع','۳ ضلع','۴ ضلع','۵ ضلع'],1,'مثلث سه ضلع دارد.']
+];
+let who='آرین',face='👦',i=0,score=0,locked=false;
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function pick(n,f,b){who=n;face=f;document.getElementById('avatar').textContent=f;document.getElementById('welcome').textContent='سلام '+n+'! آماده‌ای شهر دانش را کشف کنی؟';document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}
+function start(){document.getElementById('home').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render()}
+function render(){locked=false;let q=qs[i];document.getElementById('area').textContent=q[0];document.getElementById('counter').textContent='مرحله '+fa(i+1)+' از '+fa(qs.length)+' • قهرمان: '+who;document.getElementById('score').textContent=fa(score);document.getElementById('progress').style.width=(i/qs.length*100)+'%';document.getElementById('question').textContent=q[1];document.getElementById('feedback').classList.add('hidden');document.getElementById('next').classList.add('hidden');let box=document.getElementById('options');box.innerHTML='';q[2].forEach((t,n)=>{let b=document.createElement('button');b.className='choice';b.textContent=t;b.onclick=()=>answer(n,b);box.appendChild(b)})}
+function answer(n,b){if(locked)return;locked=true;let q=qs[i],buttons=[...document.querySelectorAll('#options button')];buttons.forEach((x,k)=>{x.disabled=true;if(k===q[3])x.classList.add('good')});let f=document.getElementById('feedback');if(n===q[3]){score+=10;f.innerHTML='🎉 آفرین! پاسخ درست بود.<br>'+q[4]}else{b.classList.add('bad');f.innerHTML='🌟 تلاش خوبی بود! پاسخ درست: <b>'+q[2][q[3]]+'</b><br>'+q[4]}document.getElementById('score').textContent=fa(score);f.classList.remove('hidden');document.getElementById('next').textContent=i===qs.length-1?'دیدن نتیجه نهایی 🏆':'مرحله بعدی ←';document.getElementById('next').classList.remove('hidden')}
+function next(){i++;if(i===qs.length){document.getElementById('game').classList.add('hidden');document.getElementById('end').classList.remove('hidden');document.getElementById('finalScore').textContent=fa(score)+' از ۶۰';document.getElementById('finalText').textContent=who+'، هر پاسخ فرصتی برای یادگیری بود. آفرین!'}else render()}
+</script></body></html>
